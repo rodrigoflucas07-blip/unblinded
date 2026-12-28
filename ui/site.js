@@ -10,6 +10,10 @@
   const read = function (k) { try { return localStorage.getItem(k); } catch { return null; } };
   const place = EN ? 'ler-en' : 'ler-pt';
 
+  // Prayers: the morning one by day, the night one after 18h.
+  let hour = new Date().getHours(), night = hour >= 18 || hour < 5;
+  document.querySelectorAll('[data-hora]').forEach(function (x) { x.hidden = (x.dataset.hora === 'noite') !== night; });
+
   // The last chapter opened, to go on from the home page.
   const here = document.querySelector('[data-ler]');
   if (here) save(place, JSON.stringify([location.pathname.split('/').slice(EN ? -5 : -4).join('/'), here.dataset.ler]));

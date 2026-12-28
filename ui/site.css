@@ -116,8 +116,6 @@ nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(-
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:12px 8px 12px 0;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 .legal{padding-bottom:64px}.legal section p{margin:0}.legal h3+p{color:var(--text)}
-.get-app{max-width:420px;min-height:100vh;display:grid;align-content:center;gap:12px;text-align:center}
-.get-app img{margin:0 auto;border-radius:22px}.get-app h1{margin:0}
 th[scope=row]{white-space:nowrap}
 #evangelho{scroll-margin-top:80px}#ev-data::first-letter,.month summary::first-letter{text-transform:uppercase}
 .month summary{display:flex;align-items:center;min-height:48px;font-weight:700;cursor:pointer;border-bottom:1px solid var(--border)}
@@ -180,4 +178,43 @@ figure{margin:0}figcaption{margin-top:8px;font-size:15px;color:var(--muted)}
 .art{margin:0}.art img{aspect-ratio:1/1;border-radius:32px}
 .sides{display:block}.sides .round{position:fixed;top:50%;left:calc(50% - 440px);width:52px;height:52px}
 .sides .round:last-child:not(:first-child),.sides .round:only-child{left:auto;right:calc(50% - 440px)}
+}
+/* prayers and the app's page */
+.praying{margin-top:20px}.praying h2{margin:0 0 12px;font-size:30px}.praying .small{margin:0 0 6px}
+.open{margin:0 0 24px;font:400 21px/1.5 Literata,Georgia,serif}
+.words{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.words a{display:flex;flex-direction:column;height:100%;padding:22px 20px;border-radius:20px;background:var(--surface);color:var(--text);text-decoration:none}
+.words a:hover{background:var(--soft)}
+.words q{flex:1;margin-bottom:18px;font:400 23px/1.35 Literata,Georgia,serif;color:var(--wine);quotes:none}
+.words span{font-size:15px;color:var(--muted)}
+.getapp{display:grid;gap:32px}.getapp h1{font-size:clamp(34px,10vw,46px);line-height:1.12;margin-bottom:12px}
+.scan{display:none}
+.pair{display:flex;justify-content:center;height:360px;overflow:hidden;border-radius:28px;background:#5A1E2B}
+.pair .device{flex:none;width:200px;height:400px;margin:40px 0 0;border-color:#1a0a0e}
+.pair .device+.device{margin:80px 0 0 -40px}
+.shots{list-style:none;margin:0;padding:0;display:grid;gap:36px}
+.shots .device{width:100%;height:320px;border:0;border-radius:28px;background:var(--surface);padding:28px 28px 0}
+.shots .device img{width:min(240px,100%);margin:0 auto;border:6px solid #241317;border-bottom:0;border-radius:30px 30px 0 0}
+.noite .shots .device img{border-color:#5c454a}
+.shots h3{margin:16px 0 4px;font:600 21px/1.3 Literata,Georgia,serif;color:var(--wine)}.shots p{margin:0;color:var(--muted)}
+.asks{display:grid;gap:20px}.asks h3{margin:0 0 4px}
+@media(max-width:759px){.covers.all{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:24px 14px;margin:0;padding:0;overflow:visible}.covers.all b{font-size:17px}}
+@media(min-width:760px){
+.words{grid-template-columns:repeat(3,1fr)}.words a{padding:28px 24px;min-height:210px}
+.praying h2{font-size:40px}.praying .open{font-size:24px}
+.shots{grid-template-columns:repeat(3,1fr);gap:20px}.shots .device{height:400px}
+.asks{grid-template-columns:1fr 1fr;gap:28px 48px}
+.scan{display:flex;align-items:center;gap:18px;margin-top:28px}.scan p{margin:0;max-width:280px;color:var(--muted)}.scan b{color:var(--text)}
+.qr{width:116px;height:116px;border-radius:14px;background:#fff;fill:#241317;stroke:none}
+}
+@media(min-width:960px){
+.praying{padding:8px 0 0}.praying .art img{aspect-ratio:5/4}
+.getapp{grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;padding-top:16px}.getapp h1{font-size:54px;line-height:1.08}.getapp .lead{font-size:20px}
+.pair{height:560px;border-radius:32px}.pair .device{width:270px;height:560px;margin:56px 0 0}.pair .device+.device{margin:120px 0 0 -60px}
+}
+.covers span{display:block;margin-top:2px;line-height:1.35}
+.pair .device{align-self:flex-start}
+@media(min-width:760px){
+.shots .device{margin-top:0}
+.words li:first-child{grid-column:1/-1}.words li:first-child a{min-height:0;padding:36px 32px}.words li:first-child q{font-size:36px;line-height:1.25}
 }
