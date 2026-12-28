@@ -122,3 +122,8 @@ th[scope=row]{white-space:nowrap}
 #evangelho{scroll-margin-top:80px}#ev-data::first-letter,.month summary::first-letter{text-transform:uppercase}
 .month summary{display:flex;align-items:center;min-height:48px;font-weight:700;cursor:pointer;border-bottom:1px solid var(--border)}
 ol{padding-left:24px}ol li+li{margin-top:10px}.month[open] .list{margin:12px 0 24px}.month li a{text-transform:none}
+.day h2{margin:0 0 4px}.day .btn{margin-top:12px;width:100%}.day .btn[hidden]{display:none}
+.reads{display:flex;flex-wrap:wrap;gap:0 18px}.reads a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px}
+.plan{list-style:none;padding:0;margin:8px 0 24px}.plan li,.plan li+li{margin:0;padding:8px 0;border-bottom:1px solid var(--border)}
+.plan label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.plan label span{margin-left:auto;color:var(--muted);font-size:15px}
+.plan input{width:22px;height:22px;margin:0;accent-color:var(--wine)}

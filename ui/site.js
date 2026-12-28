@@ -120,6 +120,36 @@
     show();
   }
 
+  // The Bible in a year: the days read are kept on this device, the same ones for both languages.
+  const year = $('ano');
+  if (year) {
+    let done = {};
+    try { done = JSON.parse(read('ano')) || {}; } catch { /* nothing saved that we can use */ }
+    const days = Array.from(document.querySelectorAll('[data-dia]'));
+    const paint = function () {
+      let next = null, n = 0;
+      days.forEach(function (d) {
+        const on = !!done[d.dataset.dia];
+        d.querySelector('input').checked = on;
+        if (on) n++; else next = next || d;
+      });
+      $('ano-conta').textContent = n ? n + say(' de 365 dias lidos', ' of 365 days read') : say('Começa por aqui', 'Start here');
+      $('ano-dia').textContent = next ? next.querySelector('b').textContent : say('Leste a Bíblia toda!', 'You have read the whole Bible!');
+      $('ano-ler').innerHTML = next ? next.querySelector('.reads').innerHTML : '';
+      $('ano-feito').hidden = !next;
+      year.dataset.agora = next ? next.dataset.dia : '';
+    };
+    const mark = function (d, on) {
+      if (on) done[d] = 1; else delete done[d];
+      save('ano', JSON.stringify(done));
+      paint();
+    };
+    days.forEach(function (d) { d.querySelector('input').onchange = function (e) { mark(d.dataset.dia, e.target.checked); }; });
+    $('ano-feito').onclick = function () { mark(year.dataset.agora, true); };
+    paint();
+    year.hidden = false;
+  }
+
   // How long to read the Bible.
   const calc = $('calc');
   if (calc) {
