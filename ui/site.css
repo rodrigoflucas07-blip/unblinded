@@ -218,3 +218,38 @@ figure{margin:0}figcaption{margin-top:8px;font-size:15px;color:var(--muted)}
 .shots .device{margin-top:0}
 .words li:first-child{grid-column:1/-1}.words li:first-child a{min-height:0;padding:36px 32px}.words li:first-child q{font-size:36px;line-height:1.25}
 }
+/* movement: short, once, and none for people who ask their device for less */
+.tick{width:20px;height:20px;stroke-width:2.6}.tools .tick{width:16px;height:16px;margin:-3px 6px -3px 0}
+.btn:disabled{cursor:default}
+.plan input{appearance:none;flex:none;border:2px solid var(--num);border-radius:7px;background:none}
+.plan input:checked{border-color:var(--wine);background-color:var(--wine)}
+.plan input::after{content:"";display:block;width:100%;height:100%;background:var(--bg);clip-path:polygon(14% 52%,24% 42%,42% 60%,77% 22%,87% 32%,42% 80%);opacity:0}
+.plan input:checked::after{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+.top{view-transition-name:top}
+/* the painting opens like an eye: before you could not see, now you do */
+[data-vista] .sight img{animation:sight 1.3s cubic-bezier(.3,0,.15,1) both}
+.day .word{display:inline-block;animation:word .5s ease-out both}
+.btn,.round,.tools button,.chips a,.list a,.grid a,.psalms a,.words a,.covers a,.day.gospel,.get{transition:transform .16s ease-out,background-color .16s}
+.btn:active,.round:active,.tools button:active,.chips a:active,.grid a:active{transform:scale(.96)}
+.list a:active,.psalms a:active,.words a:active,.covers a:active,.day.gospel:active{transform:scale(.98)}
+.sides .round:active{transform:scale(.92)}
+.tick path{stroke-dasharray:24;animation:draw .4s .08s ease-out both}
+.plan input{transition:background-color .15s,border-color .15s}
+.plan input:checked::after{animation:wipe .28s ease-out}
+.v{transition:background-color .25s}
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;opacity:0;overflow:clip;transition:height .28s ease-out,opacity .28s ease-out,content-visibility .28s allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+.pair .device{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}.pair .device+.device{animation-delay:.14s}
+.shots .wait{opacity:0;transform:translateY(36px)}
+.shots .wait.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
+.shots .wait.in:nth-child(2){transition-delay:.12s}.shots .wait.in:nth-child(3){transition-delay:.24s}
+}
+@keyframes sight{from{clip-path:ellipse(75% 1% at 50% 50%);filter:blur(9px) brightness(.35)}to{clip-path:ellipse(75% 75% at 50% 50%);filter:none}}
+@keyframes word{from{opacity:0;transform:translateY(6px)}}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes wipe{from{clip-path:polygon(14% 52%,24% 42%,24% 42%,24% 42%,24% 42%,14% 52%)}}
+@keyframes rise{from{transform:translateY(90px);opacity:0}}

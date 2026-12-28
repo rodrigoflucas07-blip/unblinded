@@ -10,6 +10,20 @@
   const read = function (k) { try { return localStorage.getItem(k); } catch { return null; } };
   const place = EN ? 'ler-en' : 'ler-pt';
 
+  // Movement: none of it for people who ask their device for less.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick = function (text) { return '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>' + text; };
+
+  // The phones on the app's page come in one after the other, the first time they are seen.
+  if (!still && window.IntersectionObserver) {
+    const seen = new IntersectionObserver(function (all) {
+      all.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.shots li').forEach(function (x) {
+      if (x.getBoundingClientRect().top > innerHeight - 160) { x.classList.add('wait'); seen.observe(x); }
+    });
+  }
+
   // Prayers: the morning one by day, the night one after 18h.
   let hour = new Date().getHours(), night = hour >= 18 || hour < 5;
   document.querySelectorAll('[data-hora]').forEach(function (x) { x.hidden = (x.dataset.hora === 'noite') !== night; });
@@ -33,7 +47,7 @@
     share.onclick = function () {
       const url = location.href.split('#')[0];
       if (navigator.share) navigator.share({ title: document.title, url: url }).catch(function () {});
-      else navigator.clipboard.writeText(url).then(function () { share.textContent = say('Link copiado', 'Link copied'); setTimeout(function () { share.textContent = label; }, 2000); }, function () {});
+      else navigator.clipboard.writeText(url).then(function () { share.innerHTML = tick(say('Link copiado', 'Link copied')); setTimeout(function () { share.textContent = label; }, 2000); }, function () {});
     };
   }
 
@@ -82,7 +96,12 @@
     const n = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000);
     const v = all.filter(function (x) { return x.d === key; })[0] || plain[n % plain.length];
     $('data').textContent = say('Versículo do dia, ', 'Verse of the day, ') + now.toLocaleDateString(root.lang, { day: 'numeric', month: 'long' });
-    day.querySelector('blockquote').textContent = v.t;
+    const words = v.t.split(' '), pace = Math.min(90, 1800 / words.length);
+    day.querySelector('blockquote').replaceChildren.apply(day.querySelector('blockquote'), words.flatMap(function (w, i) {
+      const s = document.createElement('span');
+      s.className = 'word'; s.textContent = w; s.style.animationDelay = Math.round(300 + i * pace) + 'ms';
+      return [s, ' '];
+    }));
     const a = day.querySelector('a');
     a.href = day.dataset.up + v.p; a.textContent = v.r;
     day.hidden = false;
@@ -149,7 +168,14 @@
       paint();
     };
     days.forEach(function (d) { d.querySelector('input').onchange = function (e) { mark(d.dataset.dia, e.target.checked); }; });
-    $('ano-feito').onclick = function () { mark(year.dataset.agora, true); };
+    const read1 = $('ano-feito'), label = read1.textContent;
+    read1.onclick = function () {
+      if (still) return mark(year.dataset.agora, true);
+      // Kept at once; the next day comes in after the tick is drawn.
+      done[year.dataset.agora] = 1; save('ano', JSON.stringify(done));
+      read1.disabled = true; read1.innerHTML = tick(say('Dia lido', 'Day read'));
+      setTimeout(function () { read1.disabled = false; read1.textContent = label; paint(); }, 1100);
+    };
     paint();
     year.hidden = false;
   }
